@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jiahe Apps — Private Indie Apps for Apple TV, iPhone &amp; iPad</title>
+  <meta name="description" content="Small, private indie apps for Apple TV, iPhone, and iPad: ACPlay, Plandot, and Stowplay. No ads, no tracking, no accounts.">
+  <meta property="og:title" content="Jiahe Apps — Indie Apps for Apple TV, iPhone &amp; iPad">
+  <meta property="og:description" content="ACPlay (Remote Play), Plandot (Voice Day Planner), and Stowplay (Game Backup &amp; NAS). No ads, no tracking.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zhangwei798879.github.io/">
+  <meta name="theme-color" content="#0b1120">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-glow: radial-gradient(900px 420px at 50% -10%, rgba(59, 130, 246, 0.22), transparent 70%);
+      --card: rgba(15, 23, 42, 0.86);
+      --card-border: rgba(148, 163, 184, 0.18);
+      --card-hover: rgba(56, 189, 248, 0.36);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --pill-bg: rgba(30, 41, 59, 0.9);
+      --pill-text: #cbd5e1;
+      --link: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      background-image: var(--bg-glow);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 40px 20px 56px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .brand-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #7dd3fc;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .tagline {
+      margin: 0 auto;
+      max-width: 460px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .apps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 20px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover {
+      border-color: var(--card-hover);
+      transform: translateY(-1px);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .app-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      flex-shrink: 0;
+      object-fit: cover;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .app-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .app-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .app-sub {
+      margin: 3px 0 0;
+      color: #cbd5e1;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .app-desc {
+      margin: 14px 0 16px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .store-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+    .store-btn img {
+      display: block;
+      height: 44px;
+      width: auto;
+    }
+    .secondary-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13.5px;
+    }
+    .secondary-links a {
+      color: var(--link);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .secondary-links a:hover {
+      text-decoration: underline;
+    }
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    footer a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 480px) {
+      .wrap { padding: 28px 14px 44px; }
+      h1 { font-size: 28px; }
+      .card { padding: 16px; }
+      .app-icon { width: 60px; height: 60px; border-radius: 14px; }
+      .store-btn img { height: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand-badge">Indie Developer · Privacy First</div>
+      <h1>Jiahe Apps</h1>
+      <p class="tagline">Small, private apps for Apple TV, iPhone, and iPad. Zero ads, zero tracking, zero developer accounts.</p>
+    </header>
+
+    <section class="apps" aria-label="Apps on the App Store">
+      <article class="card">
+        <div class="card-top">
+          <img class="app-icon" src="assets/acplay.jpg" alt="ACPlay app icon" width="68" height="68">
+          <div class="app-meta">
+            <h2 class="app-title">ACPlay</h2>
+            <p class="app-sub">Remote Play for TV, iPhone &amp; iPad</p>
+            <div class="pills">
+              <span class="pill">Apple TV · iPhone · iPad</span>
+              <span class="pill">Open Source (AGPL v3)</span>
+              <span class="pill">One-time Pro</span>
+            </div>
+          </div>
+        </div>
+        <p class="app-desc">Stream your own PS5, PS4, or Windows PC (Sunshine) over your home network with controller-first Apple TV navigation, built-in network check, and free button remapping.</p>
+        <div class="card-actions">
+          <a class="store-btn" href="https://apps.apple.com/app/id6842929050" target="_blank" rel="noopener">
+            <img src="assets/app-store-badge.svg" alt="Download ACPlay on the App Store">
+          </a>
+          <div class="secondary-links">
+            <a href="https://github.com/zhangwei798879/acplay" target="_blank" rel="noopener">GitHub Source</a>
+            <a href="https://zhangwei798879.github.io/acplay/" target="_blank" rel="noopener">Privacy &amp; Help</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <img class="app-icon" src="assets/plandot.jpg" alt="Plandot app icon" width="68" height="68">
+          <div class="app-meta">
+            <h2 class="app-title">Plandot</h2>
+            <p class="app-sub">Voice &amp; Photo Day Planner</p>
+            <div class="pills">
+              <span class="pill">iPhone · iPad</span>
+              <span class="pill">100% On-Device</span>
+              <span class="pill">Free · No Account</span>
+            </div>
+          </div>
+        </div>
+        <p class="app-desc">A calm calendar, to-do list, and notebook in one. Speak, type, or snap a notice photo to create confirmation draft cards on-device, with lunar repeats and .ics export.</p>
+        <div class="card-actions">
+          <a class="store-btn" href="https://apps.apple.com/app/id6840018542" target="_blank" rel="noopener">
+            <img src="assets/app-store-badge.svg" alt="Download Plandot on the App Store">
+          </a>
+          <div class="secondary-links">
+            <a href="https://zhangwei798879.github.io/plandot/" target="_blank" rel="noopener">Privacy &amp; Help</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <img class="app-icon" src="assets/stowplay.jpg" alt="Stowplay app icon" width="68" height="68">
+          <div class="app-meta">
+            <h2 class="app-title">Stowplay</h2>
+            <p class="app-sub">Game Backup &amp; NAS Manager</p>
+            <div class="pills">
+              <span class="pill">iPhone · iPad</span>
+              <span class="pill">SHA-256 Verified</span>
+              <span class="pill">No Cloud</span>
+            </div>
+          </div>
+        </div>
+        <p class="app-desc">Organize game files on your own PCs and NAS with checksum-verified copies, dated save version history, and safe restores that refuse damaged archives. Includes offline sample mode.</p>
+        <div class="card-actions">
+          <a class="store-btn" href="https://apps.apple.com/app/id6840367313" target="_blank" rel="noopener">
+            <img src="assets/app-store-badge.svg" alt="Download Stowplay on the App Store">
+          </a>
+          <div class="secondary-links">
+            <a href="https://zhangwei798879.github.io/stowplay/" target="_blank" rel="noopener">Privacy &amp; Help</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <div>© 2026 Jiahe Apps · Independent Developer</div>
+      <div>
+        <a href="https://x.com/JiaheApps" target="_blank" rel="noopener">X (@JiaheApps)</a> ·
+        <a href="https://www.youtube.com/@JiaheApps" target="_blank" rel="noopener">YouTube</a> ·
+        <a href="https://github.com/zhangwei798879" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
